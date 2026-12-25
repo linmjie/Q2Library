@@ -1,6 +1,7 @@
 #include "Book.hpp"
+#include <algorithm>
 
-Opt<CheckoutStatus> str_to_checkout_status(const String &str) {
+Opt<CheckoutStatus> Book::str_to_checkout_status(const String &str) {
     if (str == "Available") {
         return CheckoutStatus::AVAILABLE;
     }
@@ -26,8 +27,19 @@ CheckoutStatus Book::get_checkout_status() const { return checkout_status; }
 int Book::get_checkout_day() const { return this->checkout_day; };
 
 std::ostream &operator<<(std::ostream &stream, const Book &book) {
-    stream << book.get_title() << ';' << book.get_author() 
-           << ';' << book.get_isbn() 
-           << ';' << checkout_status_to_string(book.get_checkout_status());
+    stream << book.get_title() << ';' << book.get_author() << ';'
+           << book.get_isbn() << ';'
+           << checkout_status_to_string(book.get_checkout_status());
     return stream;
+}
+
+size_t Book::get_book_index_by_isbn(const Vec<Book> &books, u64 isbn) {
+    auto it =
+        std::find_if(books.begin(), books.end(), [isbn](const Book &book) {
+            return book.get_isbn() == isbn;
+        });
+    if (it == books.end()) {
+        return -1;
+    }
+    return it - books.begin();
 }

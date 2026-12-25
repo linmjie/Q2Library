@@ -158,7 +158,7 @@ Result<Book> csv::parse_book_line(const String &line) {
     if (!std::getline(ss, buf)) {
         return Err("no checkout status column");
     }
-    Opt<CheckoutStatus> status = str_to_checkout_status(buf);
+    Opt<CheckoutStatus> status = Book::str_to_checkout_status(buf);
     if (!status.has_value()) {
         return Err(std::format("could not parse status cell as a checkout "
                                "status - valid statuses: {} and {}",

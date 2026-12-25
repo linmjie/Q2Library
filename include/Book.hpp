@@ -3,15 +3,13 @@
 #include "Types.hpp"
 #include <ostream>
 
-enum class CheckoutStatus : bool { AVAILABLE, CHECKED_OUT };
+enum class CheckoutStatus : bool {
+    AVAILABLE,
+    CHECKED_OUT
+};
 // kinda coupled but whatever
 constexpr Str AVAILABLE_STR = "Available";
 constexpr Str CHECKED_OUT_STR = "CheckedOut";
-
-/**
- * @brief Maps strings to a CheckoutStatus enum or none if it's an invalid map
- */
-[[nodiscard]] Opt<CheckoutStatus> str_to_checkout_status(const String &str);
 
 /**
  * @brief Represents a book object that can be read in from a library csv
@@ -43,6 +41,27 @@ public:
 
     /** @brief Returns the book's checkout_day */
     [[nodiscard]] int get_checkout_day() const;
+
+    /**
+     * @brief Locates a book's index by isbn in a books vector
+     *
+     * @param books The books vector to read from
+     * @param isbn The isbn to locate from
+     *
+     * @return The index that can retrieve the book from the vector; -1 if not
+     * found
+     *
+     * @note This could instead be done natively using a map/dict data structure
+     */
+    [[nodiscard]] static size_t get_book_index_by_isbn(const Vec<Book> &books,
+                                                       u64 isbn);
+
+    /**
+     * @brief Maps strings to a CheckoutStatus enum or none if it's an invalid
+     * map
+     */
+    [[nodiscard]] static Opt<CheckoutStatus>
+    str_to_checkout_status(const String &str);
 
 private:
     String title;
