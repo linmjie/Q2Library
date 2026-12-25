@@ -27,17 +27,6 @@ using Errors = Vec<String>;
 [[nodiscard]] Result<Vec<Book>, Errors> load_books(const Path &path);
 
 /**
- * @brief Parses a single line into a Book object or a string error if there are
- * parsing errors. Lines follow the csv line format denoted in the assignment.
- *
- * @param line The line string to parse
- *
- * @return A Result object that contains a Book object if successful or a string
- * error denoting the first error on the line
- */
-[[nodiscard]] Result<Book> parse_book_line(const String &line);
-
-/**
  * @brief Loads a patron csv into a vector of patrons if completely successful.
  * If there are errors parsing the file, then a list of errors are returned
  *
@@ -48,6 +37,21 @@ using Errors = Vec<String>;
  * vector of errors as strings
  */
 [[nodiscard]] Result<Vec<Patron>, Errors> load_patrons(const Path &path);
+
+[[nodiscard]] Errors
+check_book_and_patron_coherence(const Vec<Book> &books,
+                                const Vec<Patron> &patrons);
+
+/**
+ * @brief Parses a single line into a Book object or a string error if there are
+ * parsing errors. Lines follow the csv line format denoted in the assignment.
+ *
+ * @param line The line string to parse
+ *
+ * @return A Result object that contains a Book object if successful or a string
+ * error denoting the first error on the line
+ */
+[[nodiscard]] Result<Book> parse_book_line(const String &line);
 
 /**
  * @brief Parses a single line into a Patron object or a string error if there
@@ -76,9 +80,6 @@ using Errors = Vec<String>;
  * @note Shouldn't be too hard to do the multiple books extra credit using this
  * implementation
  */
-[[nodiscard]] Errors
-check_book_and_patron_coherence(const Vec<Book> &books,
-                                const Vec<Patron> &patrons);
 
 /**
  * @brief Parses a line of numbers separated by a user-specified character
