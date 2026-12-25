@@ -6,6 +6,7 @@
 #include <format>
 #include <fstream>
 #include <regex>
+#include <set>
 #include <sstream>
 
 Result<Vec<Book>, csv::Errors> csv::load_books(const Path &path) {
@@ -261,4 +262,33 @@ Result<Vec<u64>> csv::vector_from_chars(const String &str, char delimiter) {
         ret.push_back(num);
     }
     return Ok(std::move(ret));
+}
+
+csv::Errors csv::check_book_and_patron_coherence(const Vec<Book> &books,
+                                                 const Vec<Patron> &patrons) {
+    csv::Errors ret;
+    std::multiset<u64> isbn_checkout_counter;
+    for (const Book &book : books) {
+        u64 isbn = book.get_isbn();
+        if (isbn_checkout_counter.contains(isbn)) {
+            ret.push_back(std::format(
+                "isbn '{}' is duplicated across multiple books", isbn));
+            continue;
+        }
+        isbn_checkout_counter.insert(isbn);
+    }
+
+    for (const Patron &patron : patrons) {
+        for (u64 isbn : patron.get_current()) {
+            if (!isbn_checkout_counter.contains(isbn)) {
+                ret.push_back(std::format(
+                    "isbn '{}' is checked out but does not exist", isbn));
+            } else if (isbn_checkout_counter.count(isbn) > 1) {
+                ret.push_back(std::format(
+                    "isbn '{}' is checked out by multiple patrons", isbn));
+            }
+        }
+    }
+
+    return ret;
 }

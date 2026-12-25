@@ -63,6 +63,24 @@ using Errors = Vec<String>;
 [[nodiscard]] Result<Patron> parse_patron_line(const String &line, int prev_id);
 
 /**
+ * @brief Enssures coherence between books and patrons vectors; books checked
+ * out by patrons must be in the books vector. Books cannot be checked out by
+ * more than one patron
+ *
+ * @param books The books vector to check
+ * @param patrons the patrons vector to check
+ *
+ * @return A vector of errors (as strings); the vector will be empty if no
+ * errors occured
+ *
+ * @note Shouldn't be too hard to do the multiple books extra credit using this
+ * implementation
+ */
+[[nodiscard]] Errors
+check_book_and_patron_coherence(const Vec<Book> &books,
+                                const Vec<Patron> &patrons);
+
+/**
  * @brief Parses a line of numbers separated by a user-specified character
  * delimiter or a string error if parsing fails
  *
