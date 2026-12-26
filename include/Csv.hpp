@@ -2,7 +2,6 @@
 
 #include "Book.hpp"
 #include "Patron.hpp"
-#include "Result.hpp"
 #include "Types.hpp"
 
 namespace csv {
@@ -20,11 +19,13 @@ using Errors = Vec<String>;
  *
  * @param path A Path object denoting the csv path
  *
+ * @throws
+ *
  * @return A Result object that contains a vector of books if successful, if any
  * parsing errors are present, the Result object will instead contain a vector
  * of errors as strings
  */
-[[nodiscard]] Result<Vec<Book>, Errors> load_books(const Path &path);
+[[nodiscard]] Vec<Book> load_books(const Path &path);
 
 /**
  * @brief Loads a patron csv into a vector of patrons if completely successful.
@@ -32,11 +33,13 @@ using Errors = Vec<String>;
  *
  * @param path A Path object denoting the csv path
  *
+ * @throws
+ *
  * @return A Result object that contains a vector of patrons if successful, if
  * any parsing errors are present, the Result object will instead contain a
  * vector of errors as strings
  */
-[[nodiscard]] Result<Vec<Patron>, Errors> load_patrons(const Path &path);
+[[nodiscard]] Vec<Patron> load_patrons(const Path &path);
 
 /**
  * @brief Verifies books vector and patrons vector with each other
@@ -78,10 +81,12 @@ bool update_patron_file(const Path &path, const Vec<Patron> &patrons);
  *
  * @param line The line string to parse
  *
+ * @throws
+ *
  * @return A Result object that contains a Book object if successful or a string
  * error denoting the first error on the line
  */
-[[nodiscard]] Result<Book> parse_book_line(const String &line);
+[[nodiscard]] Book parse_book_line(const String &line);
 
 /**
  * @brief Parses a single line into a Patron object or a string error if there
@@ -91,10 +96,12 @@ bool update_patron_file(const Path &path, const Vec<Patron> &patrons);
  * @param prev_id The previous id, the patron parsed in this line must then be
  * prev_id + 1
  *
+ * @throws
+ *
  * @return A Result object that contains a Patron object if successful or a
  * string error denoting the first error on the line
  */
-[[nodiscard]] Result<Patron> parse_patron_line(const String &line, int prev_id);
+[[nodiscard]] Patron parse_patron_line(const String &line, int prev_id);
 
 /**
  * @brief Ensures coherence between books and patrons vectors; books checked
@@ -119,11 +126,13 @@ bool update_patron_file(const Path &path, const Vec<Patron> &patrons);
  * @param delimiter The character delimiter: will attempt to parse numbers on
  * either side of the delimiter
  *
+ * @throws
+ *
  * @return A Result object of either the vector of numbers or a string error if
  * there were parsing errors
  *
  * @note May get swapped out with a templated version if needed
  */
-[[nodiscard]] Result<Vec<u64>> vector_from_chars(const String &str,
+[[nodiscard]] Vec<u64> vector_from_chars(const String &str,
                                                  char delimiter);
 } // namespace csv

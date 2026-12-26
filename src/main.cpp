@@ -13,27 +13,29 @@ int main(int argc, char *argv[]) {
     Path data = std::filesystem::current_path() / "data";
     Path lib_path = data / "library.csv";
     Path patron_path = data / "patrons.csv";
-    auto lib = csv::load_books(lib_path);
-    if (!lib.has_value()) {
-        for (const auto &error : lib.error()) {
-            output_error(error);
-        }
-    } else {
-        for (const Book &book : *lib) {
+
+    try {
+        auto lib = csv::load_books(lib_path);
+        for (const Book &book : lib) {
             std::cout << book << '\n';
         }
-    }
-    std::cout << '\n';
-    auto patrons = csv::load_patrons(patron_path);
-    if (!patrons.has_value()) {
-        for (const auto &error : patrons.error()) {
-            output_error(error);
-        }
-    } else {
-        for (const Patron &patron : *patrons) {
-            std::cout << patron << '\n';
+    } catch (const csv::Errors &errors) {
+        for (const String &err : errors) {
+            std::cout << err << '\n';
         }
     }
 
+    try {
+        auto patrons = csv::load_patrons(patron_path);
+        for (const Patron &patron : patrons) {
+            std::cout << patron << '\n';
+        }
+    } catch (const csv::Errors &errors) {
+        for (const String &err : errors) {
+            std::cout << err << '\n';
+        }
+    }
+
+    std::cout << '\n';
     return 0;
 }
