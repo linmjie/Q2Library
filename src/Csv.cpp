@@ -118,6 +118,30 @@ csv::Errors csv::check_book_and_patron_coherence(const Vec<Book> &books,
     return ret;
 }
 
+bool csv::update_library_file(const Path &path, const Vec<Book> &books) {
+    std::ofstream file(path);
+    if (!file.is_open()) {
+        return false;
+    }
+
+    for (const Book &book : books) {
+        file << book;
+    }
+    return true;
+}
+
+bool csv::update_patron_file(const Path &path, const Vec<Patron> &patrons) {
+    std::ofstream file(path);
+    if (!file.is_open()) {
+        return false;
+    }
+
+    for (const Patron &patron : patrons) {
+        file << patron;
+    }
+    return true;
+}
+
 Result<Book> csv::parse_book_line(const String &line) {
     // could be done character by character or using find but that's annoying..
     std::stringstream ss(line);

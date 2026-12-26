@@ -38,9 +38,39 @@ using Errors = Vec<String>;
  */
 [[nodiscard]] Result<Vec<Patron>, Errors> load_patrons(const Path &path);
 
+/**
+ * @brief Verifies books vector and patrons vector with each other
+ *
+ * @param books A vector of books; books must have unique isbn's
+ * @param patrons A vector of patrons; patrons' checked out books must match
+ * isbn's in books vector; books cannot be checked out by multiple patrons
+ *
+ * @return A vector of errors; if the vector is empty, then the books and
+ * patrons logically match
+ */
 [[nodiscard]] Errors
 check_book_and_patron_coherence(const Vec<Book> &books,
                                 const Vec<Patron> &patrons);
+
+/*
+ * @brief Writes books vector onto specified csv
+ *
+ * @param path The path of the csv file to write to
+ * @param books The books vector to write to disk
+ *
+ * @return Whether the write was successful
+ */
+bool update_library_file(const Path &path, const Vec<Book> &books);
+
+/*
+ * @brief Writes patrons vector onto specified csv
+ *
+ * @param path The path of the csv file to write to
+ * @param patrons The patrons vector to write to disk
+ *
+ * @return Whether the write was successful
+ */
+bool update_patron_file(const Path &path, const Vec<Patron> &patrons);
 
 /**
  * @brief Parses a single line into a Book object or a string error if there are
@@ -67,7 +97,7 @@ check_book_and_patron_coherence(const Vec<Book> &books,
 [[nodiscard]] Result<Patron> parse_patron_line(const String &line, int prev_id);
 
 /**
- * @brief Enssures coherence between books and patrons vectors; books checked
+ * @brief Ensures coherence between books and patrons vectors; books checked
  * out by patrons must be in the books vector. Books cannot be checked out by
  * more than one patron
  *
