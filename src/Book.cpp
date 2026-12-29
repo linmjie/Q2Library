@@ -1,5 +1,6 @@
 #include "Book.hpp"
 #include <algorithm>
+#include <format>
 
 Opt<CheckoutStatus> Book::str_to_checkout_status(const String &str) {
     if (str == "Available") {
@@ -42,4 +43,18 @@ size_t Book::get_book_index_by_isbn(const Vec<Book> &books, u64 isbn) {
         return -1;
     }
     return it - books.begin();
+}
+
+Error delete_book(Vec<Book> &books, u64 isbn) {
+    size_t idx = Book::get_book_index_by_isbn(books, isbn);
+    if (idx == Book::NPOS) {
+        return std::format("No book matches isbn {}", isbn);
+    }
+    if (books.at(idx).get_checkout_status() == CheckoutStatus::CHECKED_OUT) {
+        return std::format("Cannot remove book with isbn {} because it is "
+                           "currently checked out",
+                           isbn);
+    }
+    books.erase(books.begin() + idx);
+    return Error{};
 }

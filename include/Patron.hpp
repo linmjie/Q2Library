@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Book.hpp"
 #include "Types.hpp"
 
 /**
@@ -25,6 +26,16 @@ public:
      */
     Patron(int patron_id, const String &name, const String &email,
            int checked_out_count, const Vec<u64> &current, double fines_owned);
+
+    /**
+     * @brief Checks if a patron fits the criteria to checkout another book
+     *
+     * @param books The vector of books from which to check overdue statuses
+     *
+     * @return A vector of string errors for their "can checkout" status; empty
+     * vector if they're able to checkout
+     */
+    [[nodiscard]] Vec<Error> check_patron_can_checkout(const Vec<Book> &books) const;
 
     /** @brief Returns a read-only view of the checked out books */
     [[nodiscard]] const Vec<u64> &get_current() const;

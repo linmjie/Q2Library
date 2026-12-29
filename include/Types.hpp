@@ -26,3 +26,5 @@ template <typename T> using Vec = std::vector<T>;
 using Path = std::filesystem::path;
 
 template <typename T> using Opt = std::optional<T>;
+
+using Error = String;

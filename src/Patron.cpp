@@ -1,4 +1,6 @@
 #include "Patron.hpp"
+#include "Book.hpp"
+#include <algorithm>
 #include <format>
 
 Patron::Patron(int patron_id, const String &name, const String &email,
@@ -6,6 +8,28 @@ Patron::Patron(int patron_id, const String &name, const String &email,
                double fines_owned)
     : current(current), name(name), email(email), fines_owned(fines_owned),
       patron_id(patron_id), checked_out_count(checked_out_count) {}
+
+Vec<Error> Patron::check_patron_can_checkout(const Vec<Book> &books) const {
+    Vec<Error> errors;
+    if (current.size() >= 3) {
+        errors.push_back(std::format("{} already has {} books checked out",
+                                     name, current.size()));
+    }
+    if (fines_owned > 0.0) {
+        errors.push_back(std::format("{} has an unpaid fine balance (${:.2f}",
+                                     name, fines_owned));
+    }
+    // placeholder algorithm
+    auto it = std::find_if(current.begin(), current.end(),
+                           [](u64 isbn) { return true; });
+    if (it != current.end()) {
+        const Book &book = books.at(Book::get_book_index_by_isbn(books, *it));
+        // placeholder day getter
+        errors.push_back(std::format(
+            "{} has an overdue book ({}, {} days overdue)", name, book.get_isbn(), 1));
+    }
+    return errors;
+}
 
 const Vec<u64> &Patron::get_current() const { return this->current; }
 const String &Patron::get_name() const { return this->name; }
