@@ -21,6 +21,12 @@ Book::Book(const String &title, const String &author, u64 isbn,
     : title(title), author(author), isbn(isbn),
       checkout_status(checkout_status) {}
 
+int Book::get_overdue_status(int current_day) const {
+    int day_diff = current_day - checkout_day;
+    int days_overdue = day_diff - Book::CHECKOUT_LENGTH;
+    return days_overdue;
+}
+
 const String &Book::get_title() const { return title; }
 const String &Book::get_author() const { return author; }
 u64 Book::get_isbn() const { return isbn; }

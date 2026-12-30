@@ -35,7 +35,8 @@ public:
      * @return A vector of string errors for their "can checkout" status; empty
      * vector if they're able to checkout
      */
-    [[nodiscard]] Vec<Error> check_patron_can_checkout(const Vec<Book> &books) const;
+    [[nodiscard]] Vec<Error> check_patron_can_checkout(const Vec<Book> &books,
+                                                       int current_day) const;
 
     /** @brief Returns a read-only view of the checked out books */
     [[nodiscard]] const Vec<u64> &get_current() const;

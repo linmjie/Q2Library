@@ -27,6 +27,16 @@ public:
     Book(const String &title, const String &author, u64 isbn,
          CheckoutStatus checkout_status);
 
+    /**
+     * @brief Checks the overdue status of the current book
+     *
+     * @param current_day The current day
+     *
+     * @return an integer denoting how many days overdue the book is; negatives
+     * means that the book is due in that many future days and not overdue
+     */
+    [[nodiscard]] int get_overdue_status(int current_day) const;
+
     /** @brief Returns a read-only view of the book's title */
     [[nodiscard]] const String &get_title() const;
 
@@ -41,6 +51,9 @@ public:
 
     /** @brief Returns the book's checkout_day */
     [[nodiscard]] int get_checkout_day() const;
+
+public:
+    static constexpr int CHECKOUT_LENGTH = 3;
 
 public:
     static constexpr size_t NPOS = -1;
