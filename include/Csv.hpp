@@ -48,6 +48,9 @@ using Errors = Vec<String>;
  *
  * @return A vector of errors; if the vector is empty, then the books and
  * patrons logically match
+ *
+ * @note Shouldn't be too hard to do the multiple books extra credit using this
+ * implementation
  */
 [[nodiscard]] Errors
 check_book_and_patron_coherence(const Vec<Book> &books,
@@ -98,21 +101,6 @@ bool update_patron_file(const Path &path, const Vec<Patron> &patrons);
  * @throws A runtime_error for any parsing errors
  */
 [[nodiscard]] Patron parse_patron_line(const String &line, int prev_id);
-
-/**
- * @brief Ensures coherence between books and patrons vectors; books checked
- * out by patrons must be in the books vector. Books cannot be checked out by
- * more than one patron
- *
- * @param books The books vector to check
- * @param patrons the patrons vector to check
- *
- * @return A vector of errors (as strings); the vector will be empty if no
- * errors occured
- *
- * @note Shouldn't be too hard to do the multiple books extra credit using this
- * implementation
- */
 
 /**
  * @brief Parses a line of numbers separated by a user-specified character
